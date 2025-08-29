@@ -1,0 +1,513 @@
+@import "./fonts.css";
+@import "./normalize.css";
+@import "./header.css";
+
+*,
+*::after,
+*::before {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+*:focus {
+  outline: 2px dotted skyblue;
+  outline-offset: 4px;
+}
+
+html {
+  height: 100%;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  display: inline-block;
+  text-decoration: none;
+}
+
+img {
+  display: flex;
+  object-fit: cover;
+}
+
+h1 {
+  margin: 0; /* normalize cssni yo'qotish uchun */
+}
+
+body {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: #f2f2f2;
+  font-family: "Lexend";
+  font-weight: 400;
+  font-size: 16px;
+}
+
+main {
+  flex-grow: 1;
+}
+
+.container {
+  width: 100%;
+  max-width: 1344px; /* o'zgaruvchan */
+  margin-inline: auto;
+  padding-inline: 50px;
+}
+
+.btn {
+  border-radius: 38px;
+  border: 1px solid transparent;
+}
+
+/* HERO SECTION */
+
+.hero {
+  padding-top: 53px;
+  padding-bottom: 60px;
+}
+.hero__container {
+  text-transform: uppercase;
+}
+
+.hero__content {
+  margin-bottom: 34px;
+  text-align: center;
+}
+
+.hero__subtitle {
+  margin-bottom: 28px;
+}
+
+.hero__title {
+  font-size: 148px;
+  line-height: 125%;
+  letter-spacing: -4%;
+}
+
+.hero__image__container {
+  position: relative;
+}
+
+.hero__image__container::before {
+  position: absolute;
+  display: inline-block;
+  content: "";
+  background-image: url("../images/play-icon.svg");
+  width: 88px;
+  height: 88px;
+  background-repeat: no-repeat;
+  top: 50%;
+  left: 50%;
+  z-index: 20;
+  background-color: rgba(255, 255, 255, 0.1);
+  background-position: center;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  backdrop-filter: blur(4px);
+  cursor: pointer;
+}
+
+.hero__image__container:hover::before {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.hero__image__overlay {
+  position: absolute;
+  background-color: rgba(0, 0, 0, 0.1);
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  z-index: 10;
+  border-radius: 48px;
+}
+
+.hero__image {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-height: 560px;
+  border: 48px;
+  z-index: 0;
+}
+
+.hero__image__description {
+  position: absolute;
+  right: 40px;
+  bottom: 40px;
+  max-width: 100%;
+  width: 244px;
+  line-height: 20px;
+  text-align: right;
+  color: #ffffff;
+  z-index: 20;
+}
+
+/* CATEGORY SECTION */
+.category {
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+.category__container {
+  display: flex;
+  justify-content: space-between;
+}
+.category__left {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 456px;
+}
+.category__title {
+  font-weight: 500;
+  font-size: 24px;
+  text-transform: uppercase;
+  line-height: 100%;
+  color: #000000;
+  margin-bottom: 12px;
+}
+.category__description {
+  color: #7a7a7a;
+}
+
+.category__right {
+  width: 100%;
+  max-width: 548px;
+}
+.category__list {
+  display: flex;
+  flex-direction: column;
+}
+.category__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 100%;
+  max-width: 548px;
+  height: 98px;
+  border-bottom: 1px solid #cbcbcb;
+  position: relative;
+}
+
+.category__link {
+  font-weight: 500;
+  font-size: 40px;
+  text-transform: uppercase;
+  color: #000000;
+  padding-top: 24px;
+  padding-bottom: 24px;
+  text-align: left;
+}
+.category__link__image {
+  padding: 10px;
+  border: 1px solid #2c2c2c;
+  border-radius: 50%;
+}
+
+/* TRAINING SECTION */
+.training {
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+
+.training__container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.training__title {
+  font-weight: 500;
+  font-size: 48px;
+  letter-spacing: -4%;
+  line-height: 120%;
+  text-transform: uppercase;
+  color: #2c2c2c;
+  margin-bottom: 64px;
+  width: 100%;
+  height: 120px;
+  max-width: 530px;
+  text-align: center;
+}
+
+.cards {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.training__left__card {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.card {
+  width: 100%;
+  max-width: 500px;
+  height: 100%;
+  max-height: 320px;
+  border-radius: 30px;
+  border: 1px solid #ededed;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(#ffffff, #ededed);
+  padding: 48px;
+}
+
+.card:hover{
+  box-shadow: 2px 2px 1px 1px;
+}
+.card__img {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 32px;
+  object-fit: fill;
+}
+.card__title {
+  font-weight: 500;
+  font-size: 20px;
+  text-transform: uppercase;
+  color: #000000;
+  margin-bottom: 16px;
+}
+.card__description {
+  line-height: 22px;
+  letter-spacing: 2%;
+  color: #7a7a7a;
+}
+.training__right__card {
+  margin-top: 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* SPORT SECTION */
+
+.sport {
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+.sport__container {
+  display: flex;
+  flex-direction: column;
+}
+
+.sport__title {
+  font-weight: 500;
+  font-size: 48px;
+  letter-spacing: -4%;
+  text-transform: uppercase;
+  color: #2c2c2c;
+  max-width: 100%;
+  width: 507px;
+  align-self: center;
+  text-align: center;
+  margin-bottom: 64px;
+}
+.sport__cards {
+  display: flex;
+  flex-direction: column;
+}
+
+.sport__card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 30px;
+  width: 100%;
+  max-width: 1344px;
+  height: 100%;
+  max-height: 218px;
+  background-color: #ededed;
+  padding: 48px;
+  margin-bottom: 30px;
+}
+
+.sport__btn {
+  font-size: 20px;
+  text-transform: uppercase;
+  color: #000000;
+  border-radius: 38px;
+  border: 1px solid #000000;
+  padding: 12px 24px;
+  gap: 10px;
+}
+
+.sport__btn:hover {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+.sport__btn:active {
+  opacity: 0.8;
+}
+
+.card__info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.sport__card__image {
+  margin-top: -35px;
+}
+
+.sport__card__image__2 {
+  margin-top: -20px;
+  margin-right: 80px;
+}
+
+.sport__card__image__3 {
+  margin-right: 50px;
+  margin-top: -15px;
+}
+
+.sport__about {
+  width: 100%;
+  max-width: 346px;
+  height: 100%;
+  max-height: 122px;
+  gap: 16px;
+}
+.sport__card__title {
+  font-weight: 500;
+  font-size: 32px;
+  text-transform: uppercase;
+  color: #000000;
+}
+.sport__card__description {
+  line-height: 22px;
+  letter-spacing: 2%;
+  color: #7a7a7a;
+  width: 100%;
+  max-width: 346px;
+}
+
+/* FOOTER SECTION */
+
+.footer {
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+
+.footer__container {
+  display: flex;
+  justify-content: space-between;
+}
+
+.footer__about {
+}
+.footer__logo {
+  width: 76.31px;
+  height: 17px;
+  margin-bottom: 20px;
+}
+
+.footer__description {
+  width: 100%;
+  height: 100%;
+  max-width: 350px;
+  max-height: 66px;
+  line-height: 22px;
+  letter-spacing: 2%;
+  color: #7a7a7a;
+  margin-bottom: 63px;
+}
+.footer__email {
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 14px;
+  color: #2c2c2c;
+  margin-bottom: 24px;
+}
+.footer__icon {
+  display: flex;
+  gap: 12px;
+}
+
+.footer__image:hover {
+  color: #000000;
+  border-radius: 50%;
+  width: 21px;
+  height: 21px;
+}
+
+.footer__image:hover path {
+  fill: #ffffff;
+}
+
+.footer__services {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+}
+
+.services__list {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 288px;
+  height: 100%;
+  max-height: 140px;
+  margin-bottom: 52px;
+}
+
+.services:nth-child(1) {
+  margin-right: 113px;
+}
+
+.services__item {
+  margin-bottom: 32px;
+}
+
+.services__link:hover {
+  text-decoration: underline;
+  color: #000000;
+}
+.services__link {
+  font-weight: 500;
+  text-transform: uppercase;
+  color: #7a7a7a;
+  text-align: center;
+}
+
+.footer__btn {
+  border: 1px solid #2c2c2c;
+  border-radius: 38px;
+  gap: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 180px;
+  height: 40px;
+  align-self: flex-end;
+}
+
+.footer__btn:hover {
+  background-color: #000000;
+}
+
+.footer__btn__text {
+  text-transform: uppercase;
+  color: #2c2c2c;
+}
+
+.footer__btn:hover .footer__btn__text {
+  color: #ffffff;
+}
+
+.footer__btn:hover .footer__btn__arrow path {
+  fill: #ffffff;
+}
+
+.footer__btn:active {
+  opacity: 0.8;
+}
